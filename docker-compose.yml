@@ -1,0 +1,37 @@
+name: mergeconflict.love
+
+services:
+  mergeconflict:
+    build: .
+    container_name: mergeconflict-web
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+    logging:
+      driver: "journald"
+      options:
+        tag: "docker/{{.Name}}"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/"]
+      interval: 5s
+      timeout: 2s
+      start_period: 3s
+      retries: 2
+    networks:
+      - traefik_net
+    volumes:
+      - ./static:/app/static:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.mergeconflict.rule=Host(`mergeconflict.love`)"
+      - "traefik.http.routers.mergeconflict.entrypoints=websecure"
+      - "traefik.http.routers.mergeconflict.tls.certresolver=myresolver"
+      - "traefik.http.services.mergeconflict.loadbalancer.server.port=8080"
+      - "traefik.docker.network=traefik_net"
+
+networks:
+  traefik_net:
+    external: true
