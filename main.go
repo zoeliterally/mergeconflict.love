@@ -136,7 +136,7 @@ const htmlPage = `<!DOCTYPE html>
 				<div class="line"><span class="keyword">function</span> <span class="function">about</span>() {</div>
 				<div class="line">  <span class="keyword">return</span> {</div>
 				<div class="line">    <span class="string">type</span>: <span class="string">'nerds'</span>,</div>
-				<div class="line">    <span class="string">hobbies</span>: [<span class="string">'code'</span>, <span class="string">'coffee'</span>, <span class="string">'cats'</span>],</div>
+				<div class="line">    <span class="string">hobbies</span>: [<span class="string">'code'</span>, <span class="string">'coffee'</span>, <span class="string">'dogs'</span>],</div>
 				<div class="line">    <span class="string">status</span>: <span class="string">'available for adventures'</span></div>
 				<div class="line">  };</div>
 				<div class="line">}</div>
